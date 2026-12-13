@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Desafio Rush de Contas — seis contas, 350 estrelas na Temporada 43 do Mobile Legends. Acompanhe a caminhada do Épico ao Mítico Imortal.">
+  <title>Desafio Rush de Contas — Temporada 43</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-brilho" aria-hidden="true"></div>
+    <div class="conteudo topo-conteudo">
+      <p class="selo">Mobile Legends &middot; Temporada 43 &middot; Whimsical Tour</p>
+      <h1>Desafio Rush<br>de Contas</h1>
+      <p class="subtitulo">Seis contas, uma só missão: <strong>350 estrelas</strong>. Cinco contas rumo à Glória Mítica e uma rumo ao Mítico Imortal, do Épico até o topo.</p>
+      <p class="datas">A temporada começa em <strong>16/12/2026</strong> e termina em <strong>16/03/2027</strong>.</p>
+
+      <div class="placar-geral" aria-label="Placar geral do desafio">
+        <div class="placar-item">
+          <span class="placar-numero" id="total-estrelas">0</span>
+          <span class="placar-rotulo">de 350 estrelas</span>
+        </div>
+        <div class="placar-item">
+          <span class="placar-numero" id="total-partidas">0</span>
+          <span class="placar-rotulo">partidas jogadas</span>
+        </div>
+        <div class="placar-item">
+          <span class="placar-numero" id="total-vitorias">0</span>
+          <span class="placar-rotulo">vitórias</span>
+        </div>
+        <div class="placar-item">
+          <span class="placar-numero" id="taxa-geral">—</span>
+          <span class="placar-rotulo">aproveitamento</span>
+        </div>
+      </div>
+
+      <div class="barra-geral" role="progressbar" aria-label="Progresso total de estrelas" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" id="barra-geral">
+        <div class="barra-geral-preenchimento" id="barra-geral-preenchimento"></div>
+      </div>
+      <p class="barra-geral-texto" id="barra-geral-texto">A caminhada está só começando. As estrelas da meta contam depois das 10 partidas de colocação de cada conta.</p>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <section aria-labelledby="titulo-contas">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-contas">As seis contas</h2>
+        <p>Épico V–I &rarr; Lenda V–I &rarr; colocação M10 &rarr; Mítico &rarr; Honra Mítica &rarr; Glória Mítica &rarr; Mítico Imortal</p>
+      </div>
+      <div class="grade-contas" id="grade-contas"></div>
+      <p class="aviso-salvamento">Os registros ficam salvos <strong>neste aparelho e neste navegador</strong>. Se trocar de celular ou limpar os dados do navegador, exporte os dados antes para não perder nada.</p>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-registrar">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-registrar">Registrar partida</h2>
+        <p>Quase só clique e toque. A data de hoje já vem preenchida e a última conta e o último herói ficam lembrados.</p>
+      </div>
+
+      <form id="formulario-partida" novalidate>
+        <fieldset>
+          <legend>Conta</legend>
+          <div class="opcoes-contas" id="opcoes-contas" role="group" aria-label="Escolher a conta"></div>
+        </fieldset>
+
+        <div class="grade-formulario">
+          <div class="campo">
+            <label for="heroi">Herói usado</label>
+            <input id="heroi" name="heroi" type="text" list="lista-herois" autocomplete="off" placeholder="Escolha ou digite o herói">
+          </div>
+          <div class="campo">
+            <label for="oponente">Herói oponente</label>
+            <input id="oponente" name="oponente" type="text" list="lista-herois" autocomplete="off" placeholder="Contra quem você jogou?">
+          </div>
+          <datalist id="lista-herois"></datalist>
+
+          <div class="campo">
+            <label for="data">Data da partida</label>
+            <input id="data" name="data" type="date">
+          </div>
+          <div class="campo">
+            <label for="estrelas-final">Estrelas ao final <span class="opcional">(quando já estiver no Mítico)</span></label>
+            <input id="estrelas-final" name="estrelas-final" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="Ex.: 27">
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Resultado</legend>
+          <div class="opcoes-botoes" id="opcoes-resultado" role="group" aria-label="Resultado da partida">
+            <button type="button" class="botao-opcao vitoria" data-valor="vitoria" aria-pressed="false">Vitória</button>
+            <button type="button" class="botao-opcao derrota" data-valor="derrota" aria-pressed="false">Derrota</button>
+          </div>
+        </fieldset>
+
+        <div class="grade-formulario grade-kda">
+          <div class="campo campo-contador">
+            <span class="rotulo-contador" id="rotulo-abates">Abates</span>
+            <div class="contador" data-campo="abates" role="group" aria-labelledby="rotulo-abates">
+              <button type="button" class="contador-botao" data-acao="diminuir" aria-label="Diminuir abates">−</button>
+              <output class="contador-valor" id="valor-abates">0</output>
+              <button type="button" class="contador-botao" data-acao="aumentar" aria-label="Aumentar abates">+</button>
+            </div>
+          </div>
+          <div class="campo campo-contador">
+            <span class="rotulo-contador" id="rotulo-mortes">Mortes</span>
+            <div class="contador" data-campo="mortes" role="group" aria-labelledby="rotulo-mortes">
+              <button type="button" class="contador-botao" data-acao="diminuir" aria-label="Diminuir mortes">−</button>
+              <output class="contador-valor" id="valor-mortes">0</output>
+              <button type="button" class="contador-botao" data-acao="aumentar" aria-label="Aumentar mortes">+</button>
+            </div>
+          </div>
+          <div class="campo campo-contador">
+            <span class="rotulo-contador" id="rotulo-assistencias">Assistências</span>
+            <div class="contador" data-campo="assistencias" role="group" aria-labelledby="rotulo-assistencias">
+              <button type="button" class="contador-botao" data-acao="diminuir" aria-label="Diminuir assistências">−</button>
+              <output class="contador-valor" id="valor-assistencias">0</output>
+              <button type="button" class="contador-botao" data-acao="aumentar" aria-label="Aumentar assistências">+</button>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="nota">Nota da partida <span class="opcional">(0 a 10)</span></label>
+            <input id="nota" name="nota" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Ex.: 7,5">
+          </div>
+        </div>
+
+        <div class="grade-formulario">
+          <fieldset>
+            <legend>Desempenho</legend>
+            <div class="opcoes-botoes opcoes-pequenas" id="opcoes-desempenho" role="group" aria-label="Desempenho na partida">
+              <button type="button" class="botao-opcao" data-valor="ouro" aria-pressed="false">🥇 Ouro</button>
+              <button type="button" class="botao-opcao" data-valor="prata" aria-pressed="false">🥈 Prata</button>
+              <button type="button" class="botao-opcao" data-valor="bronze" aria-pressed="false">🥉 Bronze</button>
+              <button type="button" class="botao-opcao" data-valor="afk" aria-pressed="false">AFK</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Destaque</legend>
+            <div class="opcoes-botoes opcoes-pequenas" id="opcoes-destaque" role="group" aria-label="Destaque da partida">
+              <button type="button" class="botao-opcao" data-valor="mvp" aria-pressed="false">MVP</button>
+              <button type="button" class="botao-opcao" data-valor="mvp-derrota" aria-pressed="false">MVP da Derrota</button>
+              <button type="button" class="botao-opcao" data-valor="supremo-mvp" aria-pressed="false">Supremo MVP</button>
+              <button type="button" class="botao-opcao" data-valor="nenhum" aria-pressed="false">Nenhum</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <p class="mensagem-formulario" id="mensagem-formulario" role="status" aria-live="polite"></p>
+
+        <div class="acoes-formulario">
+          <button type="submit" class="botao-principal">Registrar partida</button>
+          <button type="button" class="botao-secundario" id="botao-repetir">Repetir última partida</button>
+        </div>
+        <p class="dica">“Repetir última partida” preenche o formulário com os dados da partida anterior. Aí é só ajustar o que mudou e registrar.</p>
+      </form>
+    </section>
+
+    <div class="grade-duas-colunas">
+      <section class="cartao" aria-labelledby="titulo-historico">
+        <div class="secao-cabecalho">
+          <h2 id="titulo-historico">Partidas recentes</h2>
+          <p>Apagar uma partida desfaz o efeito dela na conta.</p>
+        </div>
+        <div id="historico"></div>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-ranking">
+        <div class="secao-cabecalho">
+          <h2 id="titulo-ranking">Ranking de heróis</h2>
+          <p>Montado a partir das partidas registradas neste aparelho.</p>
+        </div>
+        <div id="ranking"></div>
+      </section>
+    </div>
+
+    <section class="cartao" aria-labelledby="titulo-dados">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-dados">Seus dados</h2>
+        <p>Exporte para guardar uma cópia de segurança ou levar o desafio para outro aparelho. Importe para restaurar.</p>
+      </div>
+      <div class="acoes-dados">
+        <button type="button" class="botao-secundario" id="botao-exportar">Exportar dados</button>
+        <label class="botao-secundario botao-arquivo" for="arquivo-importar">Importar dados</label>
+        <input id="arquivo-importar" type="file" accept="application/json,.json" hidden>
+        <button type="button" class="botao-perigo" id="botao-zerar">Zerar temporada</button>
+      </div>
+      <p class="mensagem-formulario" id="mensagem-dados" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="conteudo">
+      <p><strong>Desafio Rush de Contas</strong> — Temporada 43, de 16/12/2026 a 16/03/2027.</p>
+      <p>Site de fã, sem ligação oficial com o jogo. Os registros ficam salvos neste aparelho e neste navegador.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

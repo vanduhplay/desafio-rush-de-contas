@@ -16,6 +16,15 @@
       <h1>Desafio Rush<br>de Contas</h1>
       <p class="subtitulo">Seis contas, uma só missão: <strong>350 estrelas</strong>. Cinco contas rumo à Glória Mítica e uma rumo ao Mítico Imortal, do Épico até o topo.</p>
       <p class="datas">A temporada começa em <strong>16/12/2026</strong> e termina em <strong>16/03/2027</strong>.</p>
+      <p class="contagem-largada" id="contagem-largada" role="status">Preparando a largada…</p>
+      <ul class="elenco-hero" aria-label="As seis contas do desafio">
+        <li style="--cor:#35d3ff">⚔️ VANDUHPLAY</li>
+        <li style="--cor:#2ee6a8">⚡ VANDINHO</li>
+        <li style="--cor:#ff4d8d">👑 PODEROSA PATTY</li>
+        <li style="--cor:#ff9f1c">🐯 TIGRÃO DO MARTELO</li>
+        <li style="--cor:#9b5cff">🎲 ZAZAQUINHO</li>
+        <li style="--cor:#ffc93c">🌟 VANDUH</li>
+      </ul>
 
       <div class="placar-geral" aria-label="Placar geral do desafio">
         <div class="placar-item">
@@ -40,17 +49,51 @@
         <div class="barra-geral-preenchimento" id="barra-geral-preenchimento"></div>
       </div>
       <p class="barra-geral-texto" id="barra-geral-texto">A caminhada está só começando. As estrelas da meta contam depois das 10 partidas de colocação de cada conta.</p>
+      <div class="hero-rosca">
+        <div id="grafico-rosca" aria-label="Gráfico de rosca do progresso total rumo às 350 estrelas"></div>
+        <p class="hero-rosca-legenda">Cada cor é uma conta. A rosca se enche conforme as estrelas da meta são conquistadas — <strong>350</strong> é a volta completa.</p>
+      </div>
     </div>
   </header>
 
   <main class="conteudo">
     <section aria-labelledby="titulo-contas">
       <div class="secao-cabecalho">
-        <h2 id="titulo-contas">As seis contas</h2>
+        <h2 id="titulo-contas">Conheça o elenco</h2>
+        <p>Seis contas, seis personagens. Os apelidos, lemas e estilos são brincadeira do desafio — personagens fictícios criados a partir do nome de cada conta.</p>
         <p>Épico V–I &rarr; Lenda V–I &rarr; colocação M10 &rarr; Mítico &rarr; Honra Mítica &rarr; Glória Mítica &rarr; Mítico Imortal</p>
       </div>
       <div class="grade-contas" id="grade-contas"></div>
       <p class="aviso-salvamento">Os registros ficam salvos <strong>neste aparelho e neste navegador</strong>. Se trocar de celular ou limpar os dados do navegador, exporte os dados antes para não perder nada.</p>
+    </section>
+
+    <section aria-labelledby="titulo-graficos">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-graficos">O mapa da temporada</h2>
+        <p>A história do desafio em imagem: quem está na frente, onde cada conta está na jornada e como as estrelas vão se acumulando.</p>
+      </div>
+      <div class="grade-graficos">
+        <article class="cartao grafico-cartao">
+          <h3>Corrida pelas estrelas</h3>
+          <p class="grafico-explicacao">Estrelas conquistadas de cada conta, com a marca da meta. A barra cheia é a meta cumprida.</p>
+          <div id="grafico-barras"></div>
+        </article>
+        <article class="cartao grafico-cartao">
+          <h3>Onde cada um está na jornada</h3>
+          <p class="grafico-explicacao">Do Épico ao Mítico Imortal: cada emblema marca a posição atual da conta no caminho.</p>
+          <div id="grafico-jornada"></div>
+        </article>
+        <article class="cartao grafico-cartao">
+          <h3>Aproveitamento por conta</h3>
+          <p class="grafico-explicacao">Vitórias sobre o total de partidas registradas de cada personagem.</p>
+          <div id="grafico-aproveitamento"></div>
+        </article>
+        <article class="cartao grafico-cartao">
+          <h3>A subida das 350 estrelas</h3>
+          <p class="grafico-explicacao">O total de estrelas da meta depois de cada partida registrada. A linha sobe a cada conquista.</p>
+          <div id="grafico-evolucao"></div>
+        </article>
+      </div>
     </section>
 
     <section class="cartao" aria-labelledby="titulo-registrar">

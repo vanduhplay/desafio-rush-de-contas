@@ -19,7 +19,14 @@ No início da temporada, todas as contas estão no Épico V, exceto o TIGRÃO DO
 
 ## O que o site faz
 
-- Mostra as seis contas primeiro, com elo atual, estrelas da meta, barra de progresso, partidas, vitórias, derrotas, aproveitamento e a jornada completa.
+- Abre com um hero de largada: contagem para o início da temporada (ou dias restantes), o elenco das seis contas e um **gráfico de rosca** do progresso total rumo às 350 estrelas, com uma cor para cada conta.
+- Mostra as seis contas primeiro, cada uma como um **personagem do desafio**, com cor própria, emblema, apelido, lema e estilo de jogo: VANDUHPLAY, o Capitão (⚔️); VANDINHO, o Caçula Apressado (⚡); PODEROSA PATTY, a Rainha do Desafio (👑); TIGRÃO DO MARTELO, Força Bruta (🐯); ZAZAQUINHO, o Imprevisível (🎲); e VANDUH, o Escolhido das 100 estrelas (🌟). São personagens e apelidos fictícios, criados a partir do nome de cada conta para deixar a página divertida de acompanhar — não são fatos sobre pessoas reais. Cada cartão mantém elo atual, estrelas da meta, barra de progresso, partidas, vitórias, derrotas, aproveitamento e a jornada completa.
+- Traz a seção **O mapa da temporada**, com gráficos em SVG e CSS puros, sem biblioteca externa:
+  - **Corrida pelas estrelas** — barras comparando as estrelas de cada conta, com a marca da meta em cada barra.
+  - **Onde cada um está na jornada** — mapa Épico → Lenda → M10 → Mítico → Honra Mítica → Glória Mítica → Mítico Imortal, com o emblema de cada conta na posição atual.
+  - **Aproveitamento por conta** — vitórias sobre o total de partidas de cada personagem (antes da primeira partida, mostra o ponto de partida).
+  - **A subida das 350 estrelas** — linha da evolução do total de estrelas depois de cada partida registrada.
+  - Sem partidas registradas, os gráficos mostram a largada de forma bonita, sem inventar dados.
 - Registra partidas com quase só clique e toque: conta, herói usado e herói oponente (lista suspensa com heróis do jogo, com digitação livre), abates/mortes/assistências com botões de mais e menos, vitória ou derrota, nota da partida, desempenho (ouro, prata, bronze ou AFK), destaque (MVP, MVP da Derrota, Supremo MVP ou nenhum), estrelas ao final quando a conta já está no Mítico e data automática de hoje.
 - Lembra a última conta e o último herói usados, e tem o botão **Repetir última partida**, que preenche o formulário com os dados da partida anterior.
 - Atualiza a conta a cada registro: partidas, vitórias, progresso na jornada, colocação M10 e estrelas.

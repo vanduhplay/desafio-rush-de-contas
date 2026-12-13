@@ -12,12 +12,30 @@ const META_TOTAL = 350;
    Lenda tem 5 estrelas, então são 50 pontos até chegar ao M10.
    O TIGRÃO DO MARTELO já está na colocação M10 (0 de 10). */
 const CONTAS_INICIAIS = [
-  { id: "vanduhplay", nome: "VANDUHPLAY", meta: 50, pontosIniciais: 0 },
-  { id: "vandinho", nome: "VANDINHO", meta: 50, pontosIniciais: 0 },
-  { id: "poderosa-patty", nome: "PODEROSA PATTY", meta: 50, pontosIniciais: 0 },
-  { id: "tigrao-do-martelo", nome: "TIGRÃO DO MARTELO", meta: 50, pontosIniciais: 50 },
-  { id: "zazaquinho", nome: "ZAZAQUINHO", meta: 50, pontosIniciais: 0 },
-  { id: "vanduh", nome: "VANDUH", meta: 100, pontosIniciais: 0 }
+  { id: "vanduhplay", nome: "VANDUHPLAY", meta: 50, pontosIniciais: 0,
+    icone: "⚔️", apelido: "O Capitão", cor: "#35d3ff", cor2: "#1b6fd1",
+    lema: "Quem comanda o rush, comanda o destino.",
+    estilo: "Conta principal e cérebro do desafio: joga com calma, chama a luta na hora certa e puxa o time inteiro para cima." },
+  { id: "vandinho", nome: "VANDINHO", meta: 50, pontosIniciais: 0,
+    icone: "⚡", apelido: "O Caçula Apressado", cor: "#2ee6a8", cor2: "#0f9d6c",
+    lema: "Se piscou, eu já passei.",
+    estilo: "Pequeno no nome, gigante na pressa: entra voando, resolve rápido e nem sempre espera o resto do time chegar." },
+  { id: "poderosa-patty", nome: "PODEROSA PATTY", meta: 50, pontosIniciais: 0,
+    icone: "👑", apelido: "A Rainha do Desafio", cor: "#ff4d8d", cor2: "#c81e6a",
+    lema: "A coroa não se pede. Conquista-se.",
+    estilo: "Presença de rainha em toda partida: entra para ser notada, decide no momento decisivo e não aceita menos que a Glória." },
+  { id: "tigrao-do-martelo", nome: "TIGRÃO DO MARTELO", meta: 50, pontosIniciais: 50,
+    icone: "🐯", apelido: "Força Bruta", cor: "#ff9f1c", cor2: "#e2541e",
+    lema: "Não bato na porta. Derrubo a parede.",
+    estilo: "O tanque do elenco, já largando na colocação M10: vai para cima sem medo e abre caminho no martelo para os outros passarem." },
+  { id: "zazaquinho", nome: "ZAZAQUINHO", meta: 50, pontosIniciais: 0,
+    icone: "🎲", apelido: "O Imprevisível", cor: "#9b5cff", cor2: "#5b2ee5",
+    lema: "Nem eu sei o que vou fazer. Imagina o oponente.",
+    estilo: "A carta fora do baralho: jogada maluca num minuto, lance de gênio no outro. Com ele, nenhuma partida é igual à anterior." },
+  { id: "vanduh", nome: "VANDUH", meta: 100, pontosIniciais: 0,
+    icone: "🌟", apelido: "O Escolhido", cor: "#ffc93c", cor2: "#ff7a1c",
+    lema: "Cem estrelas. Sem atalho.",
+    estilo: "A conta da missão impossível: enquanto as outras buscam 50, ele carrega a meta dobrada rumo ao Mítico Imortal." }
 ];
 
 const HEROIS = [
@@ -117,7 +135,13 @@ function contaInicial(definicao) {
     estrelas: null,
     partidas: 0,
     vitorias: 0,
-    derrotas: 0
+    derrotas: 0,
+    icone: definicao.icone,
+    apelido: definicao.apelido,
+    lema: definicao.lema,
+    estilo: definicao.estilo,
+    cor: definicao.cor,
+    cor2: definicao.cor2
   };
 }
 
@@ -260,11 +284,17 @@ function desenharContas(contas) {
     }
 
     return (
-      '<article class="conta' + (conta.meta === 100 ? " destaque" : "") + '">' +
-        '<div class="conta-topo">' +
-          '<h3 class="conta-nome">' + escaparTexto(conta.nome) + "</h3>" +
+      '<article class="conta' + (conta.meta === 100 ? " destaque" : "") + '" style="--cor:' + conta.cor + ';--cor2:' + conta.cor2 + '">' +
+        '<div class="conta-personagem">' +
+          '<span class="conta-emblema" aria-hidden="true">' + conta.icone + "</span>" +
+          '<div class="conta-identidade">' +
+            '<h3 class="conta-nome">' + escaparTexto(conta.nome) + "</h3>" +
+            '<p class="conta-apelido">' + escaparTexto(conta.apelido) + "</p>" +
+          "</div>" +
           '<span class="conta-meta">Meta: ' + conta.meta + " ★</span>" +
         "</div>" +
+        '<p class="conta-lema">“' + escaparTexto(conta.lema) + '”</p>' +
+        '<p class="conta-estilo">' + escaparTexto(conta.estilo) + "</p>" +
         '<p class="conta-elo">' + escaparTexto(eloDaConta(conta)) + "</p>" +
         '<div class="conta-estrelas">' +
           '<span class="conta-estrelas-numero">' + estrelas + "</span>" +
@@ -418,10 +448,187 @@ function desenharRanking() {
     "</table>";
 }
 
+
+/* ---------- Gráficos (SVG e CSS puros, sem biblioteca) ---------- */
+
+function estrelasDaConta(conta) {
+  return conta.estrelas === null ? 0 : conta.estrelas;
+}
+
+function posicaoNaJornada(conta) {
+  /* Posição de 0 a 6 entre as sete estações da jornada. */
+  if (conta.estrelas !== null) {
+    const e = conta.estrelas;
+    if (e >= 100) return 6;
+    if (e >= 50) return 5 + (e - 50) / 50;
+    if (e >= 25) return 4 + (e - 25) / 25;
+    return 3 + e / 25;
+  }
+  if (conta.pontos >= 50) return 2 + Math.min(10, conta.partidasColocacao) / 10;
+  return conta.pontos / 25;
+}
+
+function desenharRosca(contas) {
+  const total = contas.reduce((soma, conta) => soma + estrelasDaConta(conta), 0);
+  const raio = 84;
+  const circunferencia = 2 * Math.PI * raio;
+  let acumulado = 0;
+  const segmentos = contas.map((conta) => {
+    const fracao = estrelasDaConta(conta) / META_TOTAL;
+    const comprimento = fracao * circunferencia;
+    const deslocamento = -acumulado * circunferencia;
+    acumulado += fracao;
+    if (comprimento <= 0) return "";
+    return '<circle cx="100" cy="100" r="' + raio + '" fill="none" stroke="' + conta.cor +
+      '" stroke-width="22" stroke-dasharray="' + comprimento.toFixed(2) + " " + circunferencia.toFixed(2) +
+      '" stroke-dashoffset="' + deslocamento.toFixed(2) + '" transform="rotate(-90 100 100)"><title>' +
+      escaparTexto(conta.nome) + ": " + estrelasDaConta(conta) + " estrelas</title></circle>";
+  }).join("");
+  const percentual = Math.round((total / META_TOTAL) * 100);
+  elemento("grafico-rosca").innerHTML =
+    '<svg class="rosca" viewBox="0 0 200 200" role="img" aria-label="' + total + ' de ' + META_TOTAL + ' estrelas conquistadas">' +
+      '<circle cx="100" cy="100" r="' + raio + '" fill="none" stroke="rgba(42,55,112,0.55)" stroke-width="22"></circle>' +
+      segmentos +
+      '<text x="100" y="92" class="rosca-numero">' + total + "</text>" +
+      '<text x="100" y="116" class="rosca-rotulo">de ' + META_TOTAL + " estrelas</text>" +
+      '<text x="100" y="138" class="rosca-percentual">' + percentual + "% da missão</text>" +
+    "</svg>";
+}
+
+function desenharBarras(contas) {
+  elemento("grafico-barras").innerHTML = contas.map((conta) => {
+    const estrelas = estrelasDaConta(conta);
+    const largura = Math.min(100, (estrelas / 100) * 100);
+    const marcaMeta = (conta.meta / 100) * 100;
+    return (
+      '<div class="barra-linha" style="--cor:' + conta.cor + ';--cor2:' + conta.cor2 + '">' +
+        '<span class="barra-nome"><span aria-hidden="true">' + conta.icone + "</span> " + escaparTexto(conta.nome) + "</span>" +
+        '<div class="barra-trilho" role="img" aria-label="' + escaparTexto(conta.nome) + ": " + estrelas + " de " + conta.meta + ' estrelas">' +
+          '<div class="barra-preenchida" style="width:' + largura + '%"></div>' +
+          '<span class="barra-marca-meta" style="left:' + marcaMeta + '%" title="Meta: ' + conta.meta + ' estrelas"></span>' +
+        "</div>" +
+        '<span class="barra-valor">' + estrelas + "/" + conta.meta + " ★</span>" +
+      "</div>"
+    );
+  }).join("") +
+  '<p class="grafico-nota">A marquinha clara em cada barra é a meta da conta. Todas ainda na largada? É assim que uma boa história começa.</p>';
+}
+
+function desenharJornada(contas) {
+  const cabecalho = '<div class="jornada-mapa-cabecalho" aria-hidden="true">' +
+    ETAPAS_JORNADA.map((etapa) => "<span>" + escaparTexto(etapa) + "</span>").join("") + "</div>";
+  const faixas = contas.map((conta) => {
+    const posicao = (posicaoNaJornada(conta) / 6) * 100;
+    const estacoes = ETAPAS_JORNADA.map((etapa, indice) =>
+      '<span class="jornada-estacao' + (indice <= Math.floor(posicaoNaJornada(conta)) ? " alcancada" : "") +
+      '" style="left:' + (indice / 6) * 100 + '%"></span>').join("");
+    return (
+      '<div class="jornada-faixa" style="--cor:' + conta.cor + ';--cor2:' + conta.cor2 + '">' +
+        '<span class="jornada-faixa-nome"><span aria-hidden="true">' + conta.icone + "</span> " + escaparTexto(conta.nome) + "</span>" +
+        '<div class="jornada-trilho" role="img" aria-label="' + escaparTexto(conta.nome) + " está em " + escaparTexto(eloDaConta(conta)) + '">' +
+          '<div class="jornada-caminho" style="width:' + posicao + '%"></div>' + estacoes +
+          '<span class="jornada-marcador" style="left:' + posicao + '%" aria-hidden="true">' + conta.icone + "</span>" +
+        "</div>" +
+        '<span class="jornada-faixa-elo">' + escaparTexto(eloDaConta(conta)) + "</span>" +
+      "</div>"
+    );
+  }).join("");
+  elemento("grafico-jornada").innerHTML = cabecalho + faixas;
+}
+
+function desenharAproveitamento(contas) {
+  const comPartidas = contas.filter((conta) => conta.partidas > 0);
+  if (comPartidas.length === 0) {
+    elemento("grafico-aproveitamento").innerHTML =
+      '<p class="grafico-vazio">🏁 Nenhuma partida registrada ainda.<br>Assim que a temporada largar e a primeira vitória entrar, o aproveitamento de cada personagem aparece aqui.</p>';
+    return;
+  }
+  elemento("grafico-aproveitamento").innerHTML = contas.map((conta) => {
+    const taxa = conta.partidas > 0 ? Math.round((conta.vitorias / conta.partidas) * 100) : 0;
+    return (
+      '<div class="barra-linha" style="--cor:' + conta.cor + ';--cor2:' + conta.cor2 + '">' +
+        '<span class="barra-nome"><span aria-hidden="true">' + conta.icone + "</span> " + escaparTexto(conta.nome) + "</span>" +
+        '<div class="barra-trilho" role="img" aria-label="Aproveitamento de ' + escaparTexto(conta.nome) + ": " + taxa + '%">' +
+          '<div class="barra-preenchida" style="width:' + taxa + '%"></div>' +
+        "</div>" +
+        '<span class="barra-valor">' + (conta.partidas > 0 ? taxa + "% · " + conta.vitorias + "V–" + conta.derrotas + "D" : "sem partidas") + "</span>" +
+      "</div>"
+    );
+  }).join("");
+}
+
+function desenharEvolucao() {
+  const alvo = elemento("grafico-evolucao");
+  if (estado.partidas.length === 0) {
+    alvo.innerHTML =
+      '<p class="grafico-vazio">⭐ A linha começa no zero, no pé da montanha.<br>Cada estrela conquistada depois da colocação faz a subida aparecer aqui, partida a partida.</p>';
+    return;
+  }
+  /* Recalcula o total de estrelas após cada partida, na ordem registrada. */
+  const contas = CONTAS_INICIAIS.map(contaInicial);
+  const porId = new Map(contas.map((conta) => [conta.id, conta]));
+  const pontos = [0];
+  for (const partida of estado.partidas) {
+    const conta = porId.get(partida.contaId);
+    if (conta) aplicarPartida(conta, partida);
+    pontos.push(contas.reduce((soma, c) => soma + estrelasDaConta(c), 0));
+  }
+  const largura = 560, altura = 220, margem = 34;
+  const maximo = Math.max(10, pontos[pontos.length - 1], Math.ceil(Math.max.apply(null, pontos) * 1.15));
+  const x = (i) => margem + (i / Math.max(1, pontos.length - 1)) * (largura - margem * 2);
+  const y = (v) => altura - margem - (v / maximo) * (altura - margem * 2);
+  const linha = pontos.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ");
+  const area = margem + "," + (altura - margem) + " " + linha + " " + x(pontos.length - 1).toFixed(1) + "," + (altura - margem);
+  const ultimo = pontos[pontos.length - 1];
+  alvo.innerHTML =
+    '<svg class="evolucao" viewBox="0 0 ' + largura + " " + altura + '" role="img" aria-label="Evolução das estrelas: ' + ultimo + ' de ' + META_TOTAL + ' após ' + estado.partidas.length + ' partidas">' +
+      '<defs><linearGradient id="grad-evolucao" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#35d3ff"></stop><stop offset="0.5" stop-color="#9b5cff"></stop><stop offset="1" stop-color="#ffc93c"></stop>' +
+      "</linearGradient></defs>" +
+      '<line x1="' + margem + '" y1="' + (altura - margem) + '" x2="' + (largura - margem) + '" y2="' + (altura - margem) + '" class="evolucao-eixo"></line>' +
+      '<polygon points="' + area + '" fill="rgba(155,92,255,0.22)"></polygon>' +
+      '<polyline points="' + linha + '" fill="none" stroke="url(#grad-evolucao)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></polyline>' +
+      '<circle cx="' + x(pontos.length - 1).toFixed(1) + '" cy="' + y(ultimo).toFixed(1) + '" r="6" fill="#ffc93c" stroke="#070b1a" stroke-width="2"></circle>' +
+      '<text x="' + x(pontos.length - 1).toFixed(1) + '" y="' + Math.max(16, y(ultimo) - 14).toFixed(1) + '" class="evolucao-rotulo" text-anchor="middle">' + ultimo + " ★</text>" +
+      '<text x="' + margem + '" y="' + (altura - 10) + '" class="evolucao-eixo-rotulo">largada</text>' +
+      '<text x="' + (largura - margem) + '" y="' + (altura - 10) + '" class="evolucao-eixo-rotulo" text-anchor="end">' + estado.partidas.length + (estado.partidas.length === 1 ? " partida" : " partidas") + "</text>" +
+    "</svg>" +
+    '<p class="grafico-nota">Meta final: ' + META_TOTAL + " estrelas. Faltam " + Math.max(0, META_TOTAL - ultimo) + ".</p>";
+}
+
+function desenharGraficos(contas) {
+  desenharRosca(contas);
+  desenharBarras(contas);
+  desenharJornada(contas);
+  desenharAproveitamento(contas);
+  desenharEvolucao();
+}
+
+function atualizarContagem() {
+  const alvo = elemento("contagem-largada");
+  const inicio = new Date(2026, 11, 16);
+  const fim = new Date(2027, 2, 16);
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const dia = 24 * 60 * 60 * 1000;
+  if (hoje < inicio) {
+    const faltam = Math.round((inicio - hoje) / dia);
+    alvo.textContent = faltam === 1
+      ? "🏁 Falta 1 dia para a largada. Preparem os heróis!"
+      : "🏁 Faltam " + faltam + " dias para a largada da Temporada 43.";
+  } else if (hoje <= fim) {
+    const restam = Math.round((fim - hoje) / dia);
+    alvo.textContent = "🔥 Temporada em andamento — faltam " + restam + (restam === 1 ? " dia" : " dias") + " para o fim, em 16/03/2027.";
+  } else {
+    alvo.textContent = "🏆 Temporada 43 encerrada. Confira o placar final do desafio.";
+  }
+}
+
 function desenharTudo() {
   const contas = calcularContas();
   desenharPlacarGeral(contas);
   desenharContas(contas);
+  desenharGraficos(contas);
   desenharHistorico();
   desenharRanking();
 }
@@ -447,8 +654,8 @@ function marcarOpcoes(idGrupo, valor) {
 function montarOpcoesContas() {
   const grupo = elemento("opcoes-contas");
   grupo.innerHTML = CONTAS_INICIAIS.map((conta) =>
-    '<button type="button" class="botao-opcao" data-valor="' + conta.id + '" aria-pressed="false">' +
-      escaparTexto(conta.nome) +
+    '<button type="button" class="botao-opcao" data-valor="' + conta.id + '" aria-pressed="false" style="--cor:' + conta.cor + '">' +
+      conta.icone + " " + escaparTexto(conta.nome) +
     "</button>"
   ).join("");
   grupo.querySelectorAll(".botao-opcao").forEach((botao) => {
@@ -686,6 +893,7 @@ function iniciar() {
   elemento("arquivo-importar").addEventListener("change", importarDados);
   elemento("botao-zerar").addEventListener("click", zerarTemporada);
 
+  atualizarContagem();
   desenharTudo();
 }
 

@@ -652,3 +652,313 @@ button:focus-visible,
   .botao-opcao { flex: 1 1 auto; }
   .opcoes-contas .botao-opcao { flex: 1 1 44%; font-size: 0.92rem; padding-inline: 10px; }
 }
+
+/* ---------- Hero: contagem, elenco e rosca ---------- */
+.contagem-largada {
+  display: inline-block;
+  margin: 18px auto 0;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 201, 60, 0.55);
+  background: rgba(255, 159, 28, 0.12);
+  color: var(--dourado);
+  font-weight: 850;
+}
+
+.elenco-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px auto 0;
+  padding: 0;
+  list-style: none;
+  max-width: 820px;
+}
+
+.elenco-hero li {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--cor);
+  background: rgba(7, 11, 26, 0.65);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cor) 35%, transparent);
+  font-size: 0.82rem;
+  font-weight: 850;
+  letter-spacing: 0.03em;
+}
+
+.hero-rosca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 26px auto 0;
+  max-width: 640px;
+  padding: 18px 22px;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(24, 36, 82, 0.65), rgba(13, 20, 48, 0.85));
+  box-shadow: var(--sombra);
+}
+
+.rosca { width: 190px; height: 190px; flex: none; }
+.rosca-numero { fill: #fff; font-size: 42px; font-weight: 900; text-anchor: middle; }
+.rosca-rotulo { fill: var(--texto-suave); font-size: 14px; font-weight: 700; text-anchor: middle; }
+.rosca-percentual { fill: var(--dourado); font-size: 14px; font-weight: 850; text-anchor: middle; }
+
+.hero-rosca-legenda {
+  max-width: 300px;
+  margin: 0;
+  text-align: left;
+  color: var(--texto-suave);
+}
+.hero-rosca-legenda strong { color: var(--dourado); }
+
+/* ---------- Personagens das contas ---------- */
+.conta {
+  border-top: 5px solid var(--cor, var(--borda));
+  background:
+    radial-gradient(340px 190px at 100% 0%, color-mix(in srgb, var(--cor) 30%, transparent), transparent 65%),
+    linear-gradient(180deg, var(--cartao-2), var(--cartao));
+}
+
+.conta-personagem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.conta-emblema {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  border-radius: 50%;
+  border: 2px solid var(--cor);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--cor) 45%, #0d1430), #0d1430 75%);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--cor) 55%, transparent);
+}
+
+.conta-identidade { flex: 1; min-width: 0; }
+
+.conta-apelido {
+  margin: 2px 0 0;
+  color: var(--cor);
+  font-weight: 850;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.conta-lema {
+  margin: 16px 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-style: italic;
+  color: #fff;
+}
+
+.conta-estilo {
+  margin: 6px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.94rem;
+}
+
+.conta .barra-conta-preenchimento {
+  background: linear-gradient(90deg, var(--cor2), var(--cor));
+}
+
+.conta .conta-elo { color: var(--cor); }
+
+.opcoes-contas .botao-opcao { border-color: color-mix(in srgb, var(--cor, var(--borda)) 60%, var(--borda)); }
+
+/* ---------- Gráficos ---------- */
+.grade-graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.grafico-cartao h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 880;
+}
+
+.grafico-explicacao {
+  margin: 4px 0 18px;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.grafico-nota {
+  margin: 14px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+
+.grafico-vazio {
+  margin: 0;
+  padding: 26px 18px;
+  border: 1px dashed var(--borda);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--texto-suave);
+  background:
+    radial-gradient(260px 120px at 50% 0%, rgba(255, 201, 60, 0.14), transparent 70%),
+    rgba(7, 11, 26, 0.5);
+  line-height: 1.7;
+}
+
+.barra-linha {
+  display: grid;
+  grid-template-columns: minmax(118px, 150px) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  font-size: 0.86rem;
+}
+
+.barra-nome {
+  font-weight: 820;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barra-trilho {
+  position: relative;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: rgba(7, 11, 26, 0.85);
+  overflow: hidden;
+}
+
+.barra-preenchida {
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cor2), var(--cor));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--cor) 60%, transparent);
+  transition: width 0.5s ease;
+}
+
+.barra-marca-meta {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 3px;
+  margin-left: -1px;
+  background: #fff;
+  opacity: 0.85;
+  border-radius: 2px;
+}
+
+.barra-valor {
+  font-weight: 850;
+  color: var(--texto-suave);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mapa da jornada */
+.jornada-mapa-cabecalho {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 0 10px 158px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+}
+.jornada-mapa-cabecalho span { text-align: center; }
+.jornada-mapa-cabecalho span:first-child { text-align: left; }
+.jornada-mapa-cabecalho span:last-child { text-align: right; }
+
+.jornada-faixa {
+  display: grid;
+  grid-template-columns: minmax(118px, 150px) 1fr;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 16px;
+  font-size: 0.86rem;
+}
+
+.jornada-faixa-nome {
+  font-weight: 820;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jornada-trilho {
+  position: relative;
+  height: 10px;
+  margin: 8px 12px;
+  border-radius: 999px;
+  background: rgba(42, 55, 112, 0.55);
+}
+
+.jornada-caminho {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cor2), var(--cor));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cor) 65%, transparent);
+  transition: width 0.5s ease;
+}
+
+.jornada-estacao {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  border: 2px solid var(--borda);
+  background: #0d1430;
+}
+.jornada-estacao.alcancada { border-color: var(--cor); background: var(--cor); }
+
+.jornada-marcador {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  border-radius: 50%;
+  border: 2px solid var(--cor);
+  background: #0d1430;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cor) 70%, transparent);
+  z-index: 1;
+}
+
+.jornada-faixa-elo {
+  grid-column: 2;
+  color: var(--cor);
+  font-size: 0.8rem;
+  font-weight: 780;
+}
+
+/* Evolução */
+.evolucao { width: 100%; height: auto; display: block; }
+.evolucao-eixo { stroke: rgba(42, 55, 112, 0.9); stroke-width: 1.5; }
+.evolucao-rotulo { fill: var(--dourado); font-size: 17px; font-weight: 900; }
+.evolucao-eixo-rotulo { fill: var(--texto-suave); font-size: 12px; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .hero-rosca { flex-direction: column; text-align: center; }
+  .hero-rosca-legenda { text-align: center; }
+  .barra-linha { grid-template-columns: minmax(96px, 118px) 1fr auto; font-size: 0.78rem; }
+  .jornada-faixa { grid-template-columns: minmax(96px, 118px) 1fr; font-size: 0.78rem; }
+  .jornada-mapa-cabecalho { margin-left: 126px; font-size: 0.56rem; }
+  .conta-emblema { width: 54px; height: 54px; font-size: 1.6rem; }
+}

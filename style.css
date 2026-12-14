@@ -954,6 +954,144 @@ button:focus-visible,
 .evolucao-rotulo { fill: var(--dourado); font-size: 17px; font-weight: 900; }
 .evolucao-eixo-rotulo { fill: var(--texto-suave); font-size: 12px; font-weight: 700; }
 
+/* ---------- Retrospectiva da temporada passada ---------- */
+.retrospectiva {
+  background:
+    radial-gradient(700px 260px at 50% -40px, rgba(255, 201, 60, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--cartao-2), var(--cartao));
+}
+
+.retro-chamada {
+  font-size: 1.15rem;
+  color: var(--texto) !important;
+}
+.retro-chamada strong { color: var(--dourado); }
+
+.retro-destaque {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--dourado) 55%, var(--borda));
+  border-radius: 16px;
+  background:
+    radial-gradient(320px 140px at 12% 50%, rgba(255, 201, 60, 0.22), transparent 70%),
+    rgba(7, 11, 26, 0.55);
+}
+.retro-destaque-emblema {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  border-radius: 50%;
+  border: 2px solid var(--dourado);
+  background: #0d1430;
+  box-shadow: 0 0 24px rgba(255, 201, 60, 0.55);
+}
+.retro-destaque p { margin: 0; color: var(--texto-suave); }
+.retro-destaque-titulo {
+  margin-bottom: 4px !important;
+  color: var(--texto) !important;
+  font-size: 1.12rem;
+  font-weight: 880;
+}
+.retro-destaque-titulo strong { color: var(--dourado); }
+
+.retro-resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.retro-resumo-item {
+  padding: 14px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: rgba(7, 11, 26, 0.55);
+  text-align: center;
+}
+.retro-resumo-numero {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 920;
+  color: var(--dourado);
+  font-variant-numeric: tabular-nums;
+}
+.retro-resumo-rotulo {
+  display: block;
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.retro-linha {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+.retro-nome { font-weight: 850; }
+.retro-nome small {
+  display: block;
+  color: var(--cor);
+  font-size: 0.78rem;
+  font-weight: 780;
+}
+.retro-trilho {
+  position: relative;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: rgba(7, 11, 26, 0.85);
+  overflow: hidden;
+}
+.retro-preenchida {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cor2), var(--cor));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cor) 65%, transparent);
+}
+.retro-marca-meta {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 3px;
+  margin-left: -1px;
+  background: #fff;
+  opacity: 0.9;
+  border-radius: 2px;
+}
+.retro-valor {
+  font-weight: 900;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.retro-valor small {
+  display: block;
+  color: var(--cor);
+  font-size: 0.76rem;
+  font-weight: 780;
+  text-align: right;
+}
+.retro-detalhes {
+  grid-column: 2 / -1;
+  color: var(--texto-suave);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .retro-resumo { grid-template-columns: repeat(2, 1fr); }
+  .retro-linha { grid-template-columns: minmax(118px, 150px) 1fr auto; font-size: 0.8rem; }
+  .retro-destaque { flex-direction: column; text-align: center; }
+}
+
 @media (max-width: 760px) {
   .hero-rosca { flex-direction: column; text-align: center; }
   .hero-rosca-legenda { text-align: center; }

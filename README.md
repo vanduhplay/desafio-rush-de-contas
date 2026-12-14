@@ -15,7 +15,7 @@ Cinco contas têm meta de 50 estrelas (Glória Mítica) e uma tem meta de 100 es
 
 A jornada de cada conta é: Épico V–I → Lenda V–I → colocação M10 (10 partidas) → Mítico (0–24) → Honra Mítica (25–49) → Glória Mítica (50–99) → Mítico Imortal (100+). As estrelas da meta só contam depois das 10 partidas de colocação.
 
-No início da temporada, todas as contas estão no Épico V, exceto o TIGRÃO DO MARTELO, que já está na colocação M10 (0 de 10 partidas).
+No início da Temporada 43, todas as contas começam zeradas no Épico V, sem partidas registradas.
 
 ## O que o site faz
 

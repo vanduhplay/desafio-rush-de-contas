@@ -4,13 +4,13 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v1";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v2";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
    pontos: caminhada até a colocação. Cada divisão do Épico e do
    Lenda tem 5 estrelas, então são 50 pontos até chegar ao M10.
-   O TIGRÃO DO MARTELO já está na colocação M10 (0 de 10). */
+   Todas as contas começam zeradas, no Épico, para a Temporada 43. */
 const CONTAS_INICIAIS = [
   { id: "vanduhplay", nome: "VANDUHPLAY", meta: 50, pontosIniciais: 0,
     icone: "⚔️", apelido: "O Capitão", cor: "#35d3ff", cor2: "#1b6fd1",
@@ -24,10 +24,10 @@ const CONTAS_INICIAIS = [
     icone: "👑", apelido: "A Rainha do Desafio", cor: "#ff4d8d", cor2: "#c81e6a",
     lema: "A coroa não se pede. Conquista-se.",
     estilo: "Presença de rainha em toda partida: entra para ser notada, decide no momento decisivo e não aceita menos que a Glória." },
-  { id: "tigrao-do-martelo", nome: "TIGRÃO DO MARTELO", meta: 50, pontosIniciais: 50,
+  { id: "tigrao-do-martelo", nome: "TIGRÃO DO MARTELO", meta: 50, pontosIniciais: 0,
     icone: "🐯", apelido: "Força Bruta", cor: "#ff9f1c", cor2: "#e2541e",
     lema: "Não bato na porta. Derrubo a parede.",
-    estilo: "O tanque do elenco, já largando na colocação M10: vai para cima sem medo e abre caminho no martelo para os outros passarem." },
+    estilo: "O tanque do elenco: vai para cima sem medo e abre caminho no martelo para os outros passarem." },
   { id: "zazaquinho", nome: "ZAZAQUINHO", meta: 50, pontosIniciais: 0,
     icone: "🎲", apelido: "O Imprevisível", cor: "#9b5cff", cor2: "#5b2ee5",
     lema: "Nem eu sei o que vou fazer. Imagina o oponente.",

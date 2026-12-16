@@ -4,7 +4,7 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v2";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v3";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
@@ -12,7 +12,7 @@ const META_TOTAL = 350;
    Lenda tem 5 estrelas, então são 50 pontos até chegar ao M10.
    Todas as contas começam zeradas, no Épico, para a Temporada 43. */
 const CONTAS_INICIAIS = [
-  { id: "vanduhplay", nome: "VANDUHPLAY", meta: 50, pontosIniciais: 0,
+  { id: "vanduhplay", nome: "VANDUHPLAY", meta: 50, pontosIniciais: 16,
     icone: "⚔️", apelido: "O Capitão", cor: "#35d3ff", cor2: "#1b6fd1",
     lema: "Quem comanda o rush, comanda o destino.",
     estilo: "Conta principal e cérebro do desafio: joga com calma, chama a luta na hora certa e puxa o time inteiro para cima." },
@@ -76,7 +76,10 @@ const ROTULOS_DESTAQUE = {
 
 function estadoPadrao() {
   return {
-    partidas: [],
+    partidas: [
+      { contaId: "vanduhplay", heroi: "Harley", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 6, mortes: 9, assistencias: 8, nota: 4.8, desempenho: "prata", destaque: "nenhum", estrelasAoFinal: null },
+      { contaId: "vanduhplay", heroi: "Natalia", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 6, mortes: 8, assistencias: 4, nota: 5.2, desempenho: "prata", destaque: "nenhum", estrelasAoFinal: null }
+    ],
     preferencias: { ultimaConta: CONTAS_INICIAIS[0].id, ultimoHeroi: "" }
   };
 }

@@ -4,7 +4,7 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v4";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v5";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
@@ -79,7 +79,8 @@ function estadoPadrao() {
     partidas: [
       { contaId: "vanduhplay", heroi: "Harley", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 6, mortes: 9, assistencias: 8, nota: 4.8, desempenho: "prata", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "vanduhplay", heroi: "Natalia", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 6, mortes: 8, assistencias: 4, nota: 5.2, desempenho: "prata", destaque: "nenhum", estrelasAoFinal: null },
-      { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 5, mortes: 4, assistencias: 13, nota: 10.4, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
+      { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 5, mortes: 4, assistencias: 13, nota: 10.4, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
+      { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 2, mortes: 4, assistencias: 15, nota: 9.9, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
     ],
     preferencias: { ultimaConta: CONTAS_INICIAIS[0].id, ultimoHeroi: "" }
   };

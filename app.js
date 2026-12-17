@@ -4,7 +4,7 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v16";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v17";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
@@ -92,7 +92,7 @@ function estadoPadrao() {
       { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 4, mortes: 6, assistencias: 20, nota: 9.4, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "vanduhplay", heroi: "Tigreal", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 2, mortes: 5, assistencias: 10, nota: 7.3, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "tigrao-do-martelo", heroi: "Estes", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 1, mortes: 6, assistencias: 18, nota: 8.9, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
-      { contaId: "tigrao-do-martelo", heroi: "Yu Zhong", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 5, mortes: 0, assistencias: 9, nota: 10.1, desempenho: "ouro", destaque: "mvp", estrelasAoFinal: null }
+      { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 5, mortes: 0, assistencias: 9, nota: 10.1, desempenho: "ouro", destaque: "mvp", estrelasAoFinal: null }
     ],
     preferencias: { ultimaConta: CONTAS_INICIAIS[0].id, ultimoHeroi: "" }
   };

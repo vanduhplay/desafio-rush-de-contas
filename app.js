@@ -4,12 +4,14 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v19";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v21";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
    pontos: caminhada até a colocação. Cada divisão do Épico e do
-   Lenda tem 5 estrelas, então são 50 pontos até chegar ao M10.
+   Lenda tem 5 estrelas: Épico II com 5 estrelas são 20 pontos,
+   Lenda V com 1 estrela são 26, Lenda I com 5 são 50 e a vitória
+   seguinte (51 pontos) entra na colocação M10.
    Todas as contas começam zeradas, no Épico, para a Temporada 43. */
 const CONTAS_INICIAIS = [
   { id: "vanduhplay", nome: "VANDUHPLAY", meta: 50, pontosIniciais: 17,
@@ -94,7 +96,8 @@ function estadoPadrao() {
       { contaId: "tigrao-do-martelo", heroi: "Estes", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 1, mortes: 6, assistencias: 18, nota: 8.9, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 5, mortes: 0, assistencias: 9, nota: 10.1, desempenho: "ouro", destaque: "mvp", estrelasAoFinal: null },
       { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 0, mortes: 4, assistencias: 16, nota: 8.9, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
-      { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 4, mortes: 4, assistencias: 7, nota: 9.4, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
+      { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 4, mortes: 4, assistencias: 7, nota: 9.4, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
+      { contaId: "tigrao-do-martelo", heroi: "Rafaela", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 1, mortes: 4, assistencias: 23, nota: 9.8, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
     ],
     preferencias: { ultimaConta: CONTAS_INICIAIS[0].id, ultimoHeroi: "" }
   };
@@ -180,11 +183,11 @@ function aplicarPartida(conta, partida) {
     return;
   }
 
-  if (conta.pontos < 50) {
+  if (conta.pontos < 51) {
     /* Épico e Lenda: vitória sobe uma estrela da divisão, derrota desce.
        pontosExtras registra estrela adicional concedida na partida. */
     const pontosExtras = Number.isFinite(partida.pontosExtras) ? partida.pontosExtras : 0;
-    conta.pontos = Math.min(50, Math.max(0, conta.pontos + (venceu ? 1 : -1) + pontosExtras));
+    conta.pontos = Math.min(51, Math.max(0, conta.pontos + (venceu ? 1 : -1) + pontosExtras));
     return;
   }
 
@@ -217,9 +220,10 @@ function eloDaConta(conta) {
     if (conta.estrelas >= 25) return "Honra Mítica";
     return "Mítico";
   }
-  if (conta.pontos >= 50) return "Colocação M10";
-  const divisao = Math.floor(conta.pontos / 5);
-  const estrelasNaDivisao = conta.pontos % 5;
+  if (conta.pontos >= 51) return "Colocação M10";
+  if (conta.pontos <= 0) return "Épico V · 0 estrelas na divisão";
+  const divisao = Math.floor((conta.pontos - 1) / 5);
+  const estrelasNaDivisao = ((conta.pontos - 1) % 5) + 1;
   const nomeElo = divisao < 5 ? "Épico" : "Lenda";
   const numero = NUMEROS_ROMANOS[divisao % 5];
   const palavra = estrelasNaDivisao === 1 ? "estrela" : "estrelas";
@@ -233,8 +237,8 @@ function etapaDaJornada(conta) {
     if (conta.estrelas >= 25) return 4;
     return 3;
   }
-  if (conta.pontos >= 50) return 2;
-  if (conta.pontos >= 25) return 1;
+  if (conta.pontos >= 51) return 2;
+  if (conta.pontos >= 26) return 1;
   return 0;
 }
 
@@ -298,7 +302,7 @@ function desenharContas(contas) {
       progressoTexto = faltam === 0
         ? "Meta alcançada. Agora é defender as estrelas."
         : "Faltam " + faltam + (faltam === 1 ? " estrela" : " estrelas") + " para a meta de " + conta.meta + ".";
-    } else if (conta.pontos >= 50) {
+    } else if (conta.pontos >= 51) {
       progressoTexto = "Colocação M10: " + conta.partidasColocacao + " de 10 partidas. As estrelas da meta começam a contar depois da colocação.";
     } else {
       progressoTexto = "Na caminhada até a colocação M10. As estrelas da meta contam depois das 10 partidas de colocação.";
@@ -485,7 +489,7 @@ function posicaoNaJornada(conta) {
     if (e >= 25) return 4 + (e - 25) / 25;
     return 3 + e / 25;
   }
-  if (conta.pontos >= 50) return 2 + Math.min(10, conta.partidasColocacao) / 10;
+  if (conta.pontos >= 51) return 2 + Math.min(10, conta.partidasColocacao) / 10;
   return conta.pontos / 25;
 }
 

@@ -4,7 +4,7 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v21";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v22";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
@@ -97,7 +97,8 @@ function estadoPadrao() {
       { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 5, mortes: 0, assistencias: 9, nota: 10.1, desempenho: "ouro", destaque: "mvp", estrelasAoFinal: null },
       { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 0, mortes: 4, assistencias: 16, nota: 8.9, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 4, mortes: 4, assistencias: 7, nota: 9.4, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
-      { contaId: "tigrao-do-martelo", heroi: "Rafaela", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 1, mortes: 4, assistencias: 23, nota: 9.8, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
+      { contaId: "tigrao-do-martelo", heroi: "Rafaela", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 1, mortes: 4, assistencias: 23, nota: 9.8, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
+      { contaId: "tigrao-do-martelo", heroi: "Badang", oponente: "", data: "2026-12-17", resultado: "derrota", abates: 2, mortes: 7, assistencias: 8, nota: 6.1, desempenho: "prata", destaque: "nenhum", estrelasAoFinal: null, pontosExtras: 1 }
     ],
     preferencias: { ultimaConta: CONTAS_INICIAIS[0].id, ultimoHeroi: "" }
   };

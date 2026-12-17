@@ -4,7 +4,7 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v14";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v15";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
@@ -24,7 +24,7 @@ const CONTAS_INICIAIS = [
     icone: "👑", apelido: "A Rainha do Desafio", cor: "#ff4d8d", cor2: "#c81e6a",
     lema: "A coroa não se pede. Conquista-se.",
     estilo: "Presença de rainha em toda partida: entra para ser notada, decide no momento decisivo e não aceita menos que a Glória." },
-  { id: "tigrao-do-martelo", nome: "TIGRÃO DO MARTELO", meta: 50, pontosIniciais: 0,
+  { id: "tigrao-do-martelo", nome: "TIGRÃO DO MARTELO", meta: 50, pontosIniciais: 16,
     icone: "🐯", apelido: "Força Bruta", cor: "#ff9f1c", cor2: "#e2541e",
     lema: "Não bato na porta. Derrubo a parede.",
     estilo: "O tanque do elenco: vai para cima sem medo e abre caminho no martelo para os outros passarem." },
@@ -90,7 +90,8 @@ function estadoPadrao() {
       { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "derrota", abates: 1, mortes: 8, assistencias: 6, nota: 6.2, desempenho: "prata", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "vanduhplay", heroi: "Tigreal", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 5, mortes: 4, assistencias: 12, nota: 8.8, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 4, mortes: 6, assistencias: 20, nota: 9.4, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
-      { contaId: "vanduhplay", heroi: "Tigreal", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 2, mortes: 5, assistencias: 10, nota: 7.3, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
+      { contaId: "vanduhplay", heroi: "Tigreal", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 2, mortes: 5, assistencias: 10, nota: 7.3, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
+      { contaId: "tigrao-do-martelo", heroi: "Estes", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 1, mortes: 6, assistencias: 18, nota: 8.9, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
     ],
     preferencias: { ultimaConta: CONTAS_INICIAIS[0].id, ultimoHeroi: "" }
   };

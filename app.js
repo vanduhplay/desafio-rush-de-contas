@@ -4,7 +4,7 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v8";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v9";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
@@ -83,7 +83,8 @@ function estadoPadrao() {
       { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 2, mortes: 4, assistencias: 15, nota: 9.9, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "derrota", abates: 3, mortes: 4, assistencias: 22, nota: 11.6, desempenho: "ouro", destaque: "mvp-derrota", estrelasAoFinal: null },
       { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 1, mortes: 3, assistencias: 13, nota: 10.1, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
-      { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 2, mortes: 10, assistencias: 23, nota: 9.3, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
+      { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 2, mortes: 10, assistencias: 23, nota: 9.3, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
+      { contaId: "vanduhplay", heroi: "Tigreal", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 1, mortes: 3, assistencias: 15, nota: 8.6, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null, pontosExtras: 1 }
     ],
     preferencias: { ultimaConta: CONTAS_INICIAIS[0].id, ultimoHeroi: "" }
   };
@@ -170,8 +171,10 @@ function aplicarPartida(conta, partida) {
   }
 
   if (conta.pontos < 50) {
-    /* Épico e Lenda: vitória sobe uma estrela da divisão, derrota desce. */
-    conta.pontos = Math.min(50, Math.max(0, conta.pontos + (venceu ? 1 : -1)));
+    /* Épico e Lenda: vitória sobe uma estrela da divisão, derrota desce.
+       pontosExtras registra estrela adicional concedida na partida. */
+    const pontosExtras = Number.isFinite(partida.pontosExtras) ? partida.pontosExtras : 0;
+    conta.pontos = Math.min(50, Math.max(0, conta.pontos + (venceu ? 1 : -1) + pontosExtras));
     return;
   }
 

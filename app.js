@@ -4,7 +4,7 @@
    Site estático, sem servidor: os registros ficam salvos
    neste aparelho e neste navegador. */
 
-const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v12";
+const CHAVE_SALVAMENTO = "desafio-rush-temporada-43-v13";
 const META_TOTAL = 350;
 
 /* Estado inicial da temporada.
@@ -88,7 +88,8 @@ function estadoPadrao() {
       { contaId: "vanduhplay", heroi: "Harley", oponente: "", data: "2026-12-16", resultado: "derrota", abates: 1, mortes: 6, assistencias: 2, nota: 3.0, desempenho: "bronze", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "vanduhplay", heroi: "Sun", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 2, mortes: 3, assistencias: 9, nota: 7.2, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
       { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-16", resultado: "derrota", abates: 1, mortes: 8, assistencias: 6, nota: 6.2, desempenho: "prata", destaque: "nenhum", estrelasAoFinal: null },
-      { contaId: "vanduhplay", heroi: "Tigreal", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 5, mortes: 4, assistencias: 12, nota: 8.8, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
+      { contaId: "vanduhplay", heroi: "Tigreal", oponente: "", data: "2026-12-16", resultado: "vitoria", abates: 5, mortes: 4, assistencias: 12, nota: 8.8, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null },
+      { contaId: "vanduhplay", heroi: "Minotauro", oponente: "", data: "2026-12-17", resultado: "vitoria", abates: 4, mortes: 6, assistencias: 20, nota: 9.4, desempenho: "ouro", destaque: "nenhum", estrelasAoFinal: null }
     ],
     preferencias: { ultimaConta: CONTAS_INICIAIS[0].id, ultimoHeroi: "" }
   };
